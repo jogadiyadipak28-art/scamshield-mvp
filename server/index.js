@@ -1,11 +1,14 @@
 import http from "node:http";
+import process from "node:process";
 import { buildPrompt, validateLlmResult } from "../src/engine/llm-schema.js";
 import { MAX_INPUT_LENGTH } from "../src/engine/rules.js";
+
+try { process.loadEnvFile(); } catch (error) { if (error.code !== "ENOENT") throw error; }
 
 const port = Number(process.env.PORT || 8787);
 const providerUrl = process.env.LLM_API_URL;
 const apiKey = process.env.LLM_API_KEY;
-const model = process.env.LLM_MODEL || "gpt-4o-mini";
+const model = process.env.LLM_MODEL || "llama-3.3-70b-versatile";
 const windows = new Map();
 const LIMIT = 100;
 

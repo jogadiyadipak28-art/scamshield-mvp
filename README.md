@@ -42,24 +42,23 @@ npm install
 npm run dev
 ```
 
-Open the local Vite address shown in the terminal. The rules-only check runs without an API key. To enable the optional model review, start the API in a second terminal and configure an OpenAI-compatible chat-completions endpoint:
+Open the local Vite address shown in the terminal. The rules-only check runs without an API key. For Groq, copy `.env.example` to `.env`, put your key in `LLM_API_KEY`, then start the API in a second terminal. The server loads `.env` locally; it is Git-ignored.
 
 ```bash
-LLM_API_URL=https://your-provider.example/v1/chat/completions \
-LLM_API_KEY=your_server_side_key \
+cp .env.example .env
+# Set LLM_API_KEY in .env, then start the API.
 npm start
 ```
 
 **PowerShell:**
 
 ```powershell
-$env:LLM_API_URL = "https://your-provider.example/v1/chat/completions"
-$env:LLM_API_KEY = "your_server_side_key"
-$env:LLM_MODEL = "gpt-4o-mini" # optional
+Copy-Item .env.example .env
+# Set LLM_API_KEY in .env, then start the API.
 npm start
 ```
 
-The browser calls `/api/analyze` only when **Add AI review** is checked. In deployment, route `/api` to the Node service on the same origin and keep the provider key in the server’s secret settings. Never place it in frontend code or a `VITE_` variable. Check your model provider’s data-handling terms before sending real messages. See [`.env.example`](.env.example) for variable names.
+The browser calls `/api/analyze` only when **Add AI review** is checked. In deployment, route `/api` to the Node service on the same origin and keep the provider key in the host’s secret settings. Never place it in frontend code or a `VITE_` variable. Check Groq’s data-handling terms before sending real messages. See [`.env.example`](.env.example) for the Groq endpoint and model defaults.
 
 ### Useful commands
 
